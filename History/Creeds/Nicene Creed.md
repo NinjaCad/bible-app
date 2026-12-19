@@ -4,6 +4,7 @@ aliases:
 tags:
   - history/creed
   - history/era/early-church
+description: The creed of Nicaea (325) as completed at Constantinople (381).
 year: 381
 place: Constantinople
 original_language: Greek
@@ -25,4 +26,4 @@ And we believe in one holy catholic and apostolic Church. We acknowledge one bap
 
 ## Related
 
-[[Arianism]] · [[Athanasius]] · [[Trinity]] · [[Incarnation]]
+[[First Council of Nicaea]] · [[First Council of Constantinople]] · [[Arianism]] · [[Athanasius]] · [[Trinity]] · [[Incarnation]]

@@ -1,9 +1,8 @@
 ---
-aliases:
-  - "The humble advice of the Assembly of Divines, now by authority of Parliament sitting at Westminster, concerning a confession of faith: with the quotations and texts of Scripture annexed; presented by them lately to both Houses of Parliament"
 tags:
   - history/confession
   - history/era/reformation
+description: "The Westminster Assembly's confession, 1646/1647, standard of Presbyterian churches."
 year: 1647
 place: "London, England"
 original_language: English
@@ -1213,4 +1212,4 @@ source: "Westminster Assembly, 1646/1647 text with Scripture proofs, public doma
 
 ## Related
 
-[[Presbyterianism]] · [[1689 London Baptist Confession]]
+[[Westminster Assembly]] · [[Westminster Shorter Catechism]] · [[Westminster Larger Catechism]] · [[Presbyterianism]] · [[1689 London Baptist Confession]]

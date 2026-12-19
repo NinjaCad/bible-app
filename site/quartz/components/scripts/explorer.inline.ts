@@ -4,8 +4,8 @@ import { ContentDetails } from "../../plugins/emitters/contentIndex"
 
 // Bible App changes to Quartz v4.5.2's explorer (copied over the original by the deploy workflow):
 // - a folder's children are only built when the folder is open (the vault has ~23,000 pages);
-// - clicking a folder whose page has the folder's name (John/John, Bible/Bible) opens that page;
-// - that page is listed first in its folder, and books are in Bible order;
+// - clicking a folder opens its own page (John/John, Original/John/John (Original), Bible/Bible);
+// - that page is listed first in its folder; books are in Bible order; Lexicon is last in Bible;
 // - opening a page scrolls the explorer to it without scrolling the window.
 type MaybeHTMLElement = HTMLElement | undefined
 
@@ -13,22 +13,39 @@ const BOOK_ORDER = new Map<string, number>(
   (["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles", "Ezra", "Nehemiah", "Esther", "Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Solomon", "Isaiah", "Jeremiah", "Lamentations", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos", "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah", "Malachi", "Matthew", "Mark", "Luke", "John", "Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John", "3 John", "Jude", "Revelation"] as string[]).map((name, i) => [name, i]),
 )
 
-// The page named after its folder (Bible/KJV/John/John), if there is one
+// A folder's own page: named like the folder (Bible/KJV/John/John, History/Creeds/Creeds), or the folder
+// name plus a qualifier for per-book folders outside KJV (Original/John/John (Original))
+function isPageFor(folderSegment: string, fileSegment: string): boolean {
+  return fileSegment === folderSegment || fileSegment.startsWith(folderSegment + "-(")
+}
+
 function folderPage(node: FileTrieNode): FileTrieNode | undefined {
-  return node.children.find((c) => !c.isFolder && c.slugSegment === node.slugSegment)
+  return node.children.find((c) => !c.isFolder && isPageFor(node.slugSegment, c.slugSegment))
 }
 
 function isFolderPage(node: FileTrieNode): boolean {
   const parts = node.slug.split("/")
-  return !node.isFolder && parts.length >= 2 && parts[parts.length - 1] === parts[parts.length - 2]
+  return (
+    !node.isFolder && parts.length >= 2 && isPageFor(parts[parts.length - 2], parts[parts.length - 1])
+  )
 }
+
+// Fixed order for the Bible folders (Lexicon last) and the History folders (as on History.md)
+const FOLDER_ORDER = new Map<string, number>(
+  [
+    ...["KJV", "Original", "Study Notes", "People and Places", "Lexicon"],
+    ...["Creeds", "Councils", "Confessions", "Catechisms", "Doctrines", "Heresies", "People", "Denominations"],
+  ].map((name, i) => [name, i]),
+)
 
 function bibleSort(a: FileTrieNode, b: FileTrieNode): number {
   if (isFolderPage(a) !== isFolderPage(b)) return isFolderPage(a) ? -1 : 1
   if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
-  const ia = BOOK_ORDER.get(a.displayName)
-  const ib = BOOK_ORDER.get(b.displayName)
-  if (a.isFolder && ia !== undefined && ib !== undefined) return ia - ib
+  for (const order of [BOOK_ORDER, FOLDER_ORDER]) {
+    const ia = order.get(a.displayName)
+    const ib = order.get(b.displayName)
+    if (a.isFolder && ia !== undefined && ib !== undefined) return ia - ib
+  }
   return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: "base" })
 }
 

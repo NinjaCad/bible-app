@@ -1,7 +1,8 @@
 ---
 tags:
   - history/creed
-  - history/era/early-church
+  - history/era/medieval
+description: The Latin creed Quicunque vult on the Trinity and the Incarnation.
 year: 800
 original_language: Latin
 source: "Traditional English text (Book of Common Prayer), public domain; via Creeds.json"

@@ -1153,6 +1153,146 @@ def write_home():
     write(BIBLE / "Bible.md", props, "\n".join(out))
 
 
+# ----------------------------------------------------------------------------- folder notes
+# Every folder has a note of its own name, which the site opens when the folder is clicked.
+# Per-book folders outside KJV add the folder's kind, so [[John]] stays the book page:
+# Original/John/John (Original).md, Study Notes/Scofield/John/John (Scofield).md.
+
+def _chapter_number(path):
+    m = re.search(r" (\d+) \(", path.stem)
+    return int(m.group(1)) if m else 0
+
+
+def _book_lists(link):
+    out = []
+    for testament, nt in (("Old Testament", False), ("New Testament", True)):
+        out.append(f"\n## {testament}")
+        groups = OrderedDict()
+        for b in BOOKS:
+            if b.nt == nt:
+                groups.setdefault(b.group, []).append(b)
+        for g, bs in groups.items():
+            links = [link(b) for b in bs]
+            links = [x for x in links if x]
+            if links:
+                out.append(f"\n### {g}\n")
+                out.append(" · ".join(links))
+    return out
+
+
+def write_folder_notes():
+    index = OrderedDict([("tags", ["bible/index"]), ("source", "Claude summary")])
+
+    # KJV
+    write(BIBLE / "KJV" / "KJV.md", index, "\n".join([
+        "The King James Version (1769 Oxford text, public domain), with every word linked to its "
+        "Strong's number in the [[Lexicon]]. Each chapter lists cross references, the people and "
+        "places in each verse, and links to the [[Original]] text and the [[Study Notes]].",
+        "\nWords in *italics* were supplied by the translators; LORD and GOD in capitals stand for "
+        "the divine name.",
+        *_book_lists(lambda b: f"[[{b.name}]]" if (BIBLE / "KJV" / b.name / f"{b.name}.md").exists() else None),
+    ]))
+
+    # Original
+    orig = BIBLE / "Original"
+    write(orig / "Original.md", index, "\n".join([
+        "The Hebrew and Aramaic Old Testament (Leningrad Codex) and the Greek New Testament, word by "
+        "word with English glosses and Strong's numbers, from STEPBible's TAHOT and TAGNT (CC BY 4.0). "
+        "Greek chapters note where the main printed editions differ. Each verse links back to the "
+        "[[KJV]].",
+        *_book_lists(lambda b: f"[[{b.name} (Original)|{b.name}]]" if (orig / b.name).is_dir() else None),
+    ]))
+    for d in sorted(p for p in orig.iterdir() if p.is_dir()):
+        b = BY_NAME[d.name]
+        chapters = sorted((f for f in d.glob("*.md") if _chapter_number(f)), key=_chapter_number)
+        langs = []
+        for f in chapters:
+            lang = f.stem.rsplit("(", 1)[1].rstrip(")")
+            if lang not in langs:
+                langs.append(lang)
+        props = OrderedDict([
+            ("book", f"[[{b.name}]]"), ("testament", "New" if b.nt else "Old"),
+            ("tags", ["bible/index", b.testament_tag] + [f"bible/lang/{x.lower()}" for x in langs]),
+            ("language", langs),
+            ("source", "STEPBible TAHOT / TAGNT (CC BY 4.0); index by Claude summary"),
+        ])
+        lines = [f"The {' and '.join(langs)} text of [[{b.name}]], chapter by chapter. "
+                 f"The KJV is at [[{b.name}]].", "\n## Chapters\n",
+                 " · ".join(f"[[{f.stem}|{_chapter_number(f)}]]" for f in chapters)]
+        write(d / f"{b.name} (Original).md", props, "\n".join(lines))
+
+    # Study notes
+    sn = BIBLE / "Study Notes"
+    write(sn / "Study Notes.md", index, "\n".join([
+        "Two public-domain study Bibles' notes, one note per chapter, each keyed to its KJV verse:",
+        "\n- [[Scofield]]: the Scofield Reference Bible (1917), with book introductions and outlines. "
+        "This is the original 1917 edition, not the copyrighted 1967 New Scofield.",
+        "- [[Geneva]]: the notes of the Geneva Bible (1599 edition), the study Bible of the English "
+        "Reformation. They were written for the Geneva translation, so the words they quote can "
+        "differ slightly from the KJV.",
+    ]))
+    about = {
+        "Scofield": ("The notes of the Scofield Reference Bible (1917), by C. I. Scofield: book "
+                     "introductions, outlines, and notes on verses. Public domain; CrossWire SWORD module.",
+                     "Scofield Reference Bible notes (1917), public domain; index by Claude summary"),
+        "Geneva": ("The marginal notes of the Geneva Bible (1599), with each book's Argument. Public "
+                   "domain; CrossWire SWORD module, verse-keyed by samueldotj/bible-commentaries.",
+                   "Geneva Bible notes (1599), public domain; index by Claude summary"),
+    }
+    for kind, (text, source) in about.items():
+        kdir = sn / kind
+        if not kdir.is_dir():
+            continue
+        write(kdir / f"{kind}.md", index, "\n".join([
+            text,
+            *_book_lists(lambda b: f"[[{b.name} ({kind})|{b.name}]]" if (kdir / b.name).is_dir() else None),
+        ]))
+        for d in sorted(p for p in kdir.iterdir() if p.is_dir()):
+            b = BY_NAME[d.name]
+            chapters = sorted((f for f in d.glob("*.md") if _chapter_number(f)), key=_chapter_number)
+            props = OrderedDict([
+                ("book", f"[[{b.name}]]"), ("testament", "New" if b.nt else "Old"),
+                ("commentary", kind), ("tags", ["bible/index", b.testament_tag]), ("source", source),
+            ])
+            first = f"{b.name} 1 ({kind})"
+            heading = f"Introduction to {b.name}" if kind == "Scofield" else "The Argument"
+            intro = ""
+            if (d / f"{first}.md").exists() and f"## {heading}" in (d / f"{first}.md").read_text(encoding="utf-8"):
+                intro = f"\n**{'Introduction' if kind == 'Scofield' else 'Argument'}:** [[{first}#{heading}|{heading}]]\n"
+            lines = [f"The {kind} notes on [[{b.name}]], chapter by chapter.", intro, "## Chapters\n",
+                     " · ".join(f"[[{f.stem}|{_chapter_number(f)}]]" for f in chapters)]
+            write(d / f"{b.name} ({kind}).md", props, "\n".join(lines))
+
+    # Lexicon
+    lex = BIBLE / "Lexicon"
+    n_h = sum(1 for _ in lex.glob("H*.md"))
+    n_g = sum(1 for _ in lex.glob("G*.md"))
+    write(lex / "Lexicon.md", index, "\n".join([
+        f"One note per Strong's number: {n_h:,} Hebrew and Aramaic entries (H) and {n_g:,} Greek "
+        "entries (G). Every word in the [[KJV]] text links to its entry, and each entry lists the "
+        "lemma, transliteration, part of speech, gloss and a definition.",
+        "\n- **Hebrew and Aramaic:** definitions from Brown-Driver-Briggs (1906) and Strong's "
+        "dictionary (1890), via Open Scriptures; lemma and gloss from STEPBible's TBESH.",
+        "- **Greek:** definitions from Abbott-Smith (1922) or the Middle Liddell (1889), via "
+        "STEPBible's TBESG.",
+        "\nTo find a word, open it from a verse, or search for the English word or the Strong's "
+        "number. For example: [[H430]] (God), [[H3068]] (LORD), [[H2617]] (mercy), [[G26]] (love), "
+        "[[G3056]] (word), [[G4102]] (faith), [[G5485]] (grace).",
+    ]))
+
+    # People and places
+    pp = BIBLE / "People and Places"
+    ents = [e for e in tipnr().values() if (pp / f"{e.name}.md").exists()]
+    lines = [f"{sum(1 for e in ents if e.kind == 'person'):,} people and "
+             f"{sum(1 for e in ents if e.kind == 'place'):,} places named in Scripture, from "
+             "STEPBible's TIPNR (CC BY 4.0). Each note has a summary, family links and key verses, and "
+             "the [[KJV]] lists them under each verse."]
+    for kind, title in (("person", "Most-mentioned people"), ("place", "Most-mentioned places")):
+        top = sorted((e for e in ents if e.kind == kind), key=lambda e: -len(e.refs()))[:40]
+        lines += [f"\n## {title}\n", " · ".join(f"[[{e.name}]]" for e in top)]
+    write(pp / "People and Places.md", index, "\n".join(lines))
+
+
 # ----------------------------------------------------------------------------- main
 
 def main():
@@ -1160,8 +1300,12 @@ def main():
     ap.add_argument("chapters", nargs="*", help='e.g. "Psalms 1" "John 1"')
     ap.add_argument("--book", action="append", default=[])
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--folders", action="store_true", help="only (re)write the folder notes")
     a = ap.parse_args()
     load_versification()
+    if a.folders:
+        write_folder_notes()
+        return
     todo = []
     for c in a.chapters:
         name, _, n = c.rpartition(" ")
@@ -1191,6 +1335,7 @@ def main():
     print(f"people/places: {len(needed_people)}", file=sys.stderr)
     for uid in sorted(needed_people):
         write_entity(ents[uid])
+    write_folder_notes()
     report = ROOT / ".cache" / "build-report.txt"
     report.write_text("\n".join(LOG) + "\n", encoding="utf-8")
     print(f"{len(LOG)} report lines in {report}", file=sys.stderr)

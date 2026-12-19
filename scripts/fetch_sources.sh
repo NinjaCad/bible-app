@@ -32,8 +32,16 @@ for f in BrownDriverBriggs.xml LexicalIndex.xml HebrewStrong.xml; do
   get $RAW/openscriptures/HebrewLexicon/master/$f "$S/openscriptures/$f"
 done
 
-# Creeds and confessions (public-domain texts only; see the Creeds.json copyright list)
-for f in nicene_creed chalcedonian_definition athanasian_creed westminster_confession_of_faith london_baptist_1689; do
+# Creeds, confessions and catechisms: public-domain texts only (see build_history.py for those left out;
+# apostles_creed is fetched for its metadata, its text is the BCP 1662 one)
+for f in apostles_creed irenaeus_rule_of_faith tertullians_rule_of_faith gregorys_declaration_of_faith nicene_creed \
+         chalcedonian_definition athanasian_creed waldensian_confession zwinglis_67_articles \
+         ten_theses_of_berne tetrapolitan_confession zwinglis_fidei_ratio first_helvetic_confession \
+         consensus_tigurinus french_confession_of_faith scots_confession canons_of_dort \
+         westminster_confession_of_faith london_baptist_1689 abstract_of_principles \
+         westminster_shorter_catechism westminster_larger_catechism exposition_of_the_assemblies_catechism \
+         1695_baptist_catechism matthew_henrys_scripture_catechism shorter_catechism_explained \
+         keachs_catechism catechism_for_young_children puritan_catechism; do
   get $RAW/NonlinearFruit/Creeds.json/master/creeds/$f.json "$S/creeds/$f.json"
 done
 

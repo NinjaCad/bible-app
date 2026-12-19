@@ -2,11 +2,11 @@
 aliases:
   - 1689 Baptist Confession
   - Second London Baptist Confession
-  - "A confession of Faith put forth by the Elders and Brethren of many Congregations of Christians, Baptized upon Profession of their Faith in London and the Country. With an Appendix concerning Baptism."
 tags:
   - history/confession
   - history/era/post-reformation
-year: 1677
+description: "The Second London Baptist Confession (1677, reissued 1689), a Baptist revision of Westminster."
+year: 1689
 place: "London, England"
 original_language: English
 authors:
@@ -19,7 +19,7 @@ authors:
 source: "Second London Baptist Confession (1677, reissued 1689), public domain; via Creeds.json"
 ---
 
-**Chapters:** [[#Chapter 1. Of the Holy Scriptures|1]] · [[#Chapter 2. Of God and of the Holy Trinity|2]] · [[#Chapter 3. Of God's Decree|3]] · [[#Chapter 4. Of Creation|4]] · [[#Chapter 5. Of Divine Providence|5]] · [[#Chapter 6. Of the Fall of Man, of Sin, and of the Punishment thereof|6]] · [[#Chapter 7. Of God's Covenant|7]] · [[#Chapter 8. Of Christ the Mediator|8]] · [[#Chapter 9. Of Free Will|9]] · [[#Chapter 10. Of Effectual Calling|10]] · [[#Chapter 11. Of Justification|11]] · [[#Chapter 12. Of Adoption|12]] · [[#Chapter 13. Of Sanctification|13]] · [[#Chapter 14. Of Saving Faith|14]] · [[#Chapter 15. Of Repentance unto Life and Salvation|15]] · [[#Chapter 16. Of Good Works|16]] · [[#Chapter 17. Of The Perseverance of the Saints|17]] · [[#Chapter 18. Of the Assurance of Grace and Salvation|18]] · [[#Chapter 19. Of the Law of God|19]] · [[#Chapter 20. Of Christian Liberty and Liberty of Conscience|20]] · [[#Chapter 21. Of Christian Liberty and Liberty of Consciencey|21]] · [[#Chapter 22. Of Religious Worship and the Sabbath Day|22]] · [[#Chapter 23. Of Lawful Oaths and Vows|23]] · [[#Chapter 24. Of the Civil Magistrate|24]] · [[#Chapter 25. Of the Civil Magistrate|25]] · [[#Chapter 26. Of the Church|26]] · [[#Chapter 27. Of the Communion of the Saints|27]] · [[#Chapter 28. Of Baptism and the Lord's Supper|28]] · [[#Chapter 29. Of Baptism|29]] · [[#Chapter 30. Of the Lord's Supper|30]] · [[#Chapter 31. Of the State of Man after Death and of the Resurrection of the Dead|31]] · [[#Chapter 32. Of the Last Judgment|32]]
+**Chapters:** [[#Chapter 1. Of the Holy Scriptures|1]] · [[#Chapter 2. Of God and of the Holy Trinity|2]] · [[#Chapter 3. Of God's Decree|3]] · [[#Chapter 4. Of Creation|4]] · [[#Chapter 5. Of Divine Providence|5]] · [[#Chapter 6. Of the Fall of Man, of Sin, and of the Punishment thereof|6]] · [[#Chapter 7. Of God's Covenant|7]] · [[#Chapter 8. Of Christ the Mediator|8]] · [[#Chapter 9. Of Free Will|9]] · [[#Chapter 10. Of Effectual Calling|10]] · [[#Chapter 11. Of Justification|11]] · [[#Chapter 12. Of Adoption|12]] · [[#Chapter 13. Of Sanctification|13]] · [[#Chapter 14. Of Saving Faith|14]] · [[#Chapter 15. Of Repentance unto Life and Salvation|15]] · [[#Chapter 16. Of Good Works|16]] · [[#Chapter 17. Of The Perseverance of the Saints|17]] · [[#Chapter 18. Of the Assurance of Grace and Salvation|18]] · [[#Chapter 19. Of the Law of God|19]] · [[#Chapter 20. Of the Gospel, and of the Extent of the Grace Thereof|20]] · [[#Chapter 21. Of Christian Liberty and Liberty of Conscience|21]] · [[#Chapter 22. Of Religious Worship and the Sabbath Day|22]] · [[#Chapter 23. Of Lawful Oaths and Vows|23]] · [[#Chapter 24. Of the Civil Magistrate|24]] · [[#Chapter 25. Of Marriage|25]] · [[#Chapter 26. Of the Church|26]] · [[#Chapter 27. Of the Communion of the Saints|27]] · [[#Chapter 28. Of Baptism and the Lord's Supper|28]] · [[#Chapter 29. Of Baptism|29]] · [[#Chapter 30. Of the Lord's Supper|30]] · [[#Chapter 31. Of the State of Man after Death and of the Resurrection of the Dead|31]] · [[#Chapter 32. Of the Last Judgment|32]]
 
 ## Chapter 1. Of the Holy Scriptures
 
@@ -270,7 +270,7 @@ source: "Second London Baptist Confession (1677, reissued 1689), public domain; 
 **7.** Neither are the forementioned uses of the Law contrary to the Grace of the Gospel; but do sweetly comply with it; the Spirit of Christ subduing and inabling the Will of man, to do that freely and chearfully, which the will of God revealed in the Law, requireth to be done. ^c19-7
 
 
-## Chapter 20. Of Christian Liberty and Liberty of Conscience
+## Chapter 20. Of the Gospel, and of the Extent of the Grace Thereof
 
 **1.** The Covenant of Works being broken by Sin, and made unprofitable unto Life; God was pleased to give forth the promise of Christ, the Seed of the Woman, as the means of calling the Elect, and begetting in them Faith and Repentance; in this Promise, the Gospel, as to the substance of it, was revealed, and therein Effectual, for the Conversion and Salvation of Sinners. ^c20-1
 
@@ -281,7 +281,7 @@ source: "Second London Baptist Confession (1677, reissued 1689), public domain; 
 **4.** Although the Gospel be the only outward means, of revealing Christ, and saving Grace; and is, as such, abundantly sufficient thereunto; yet that men who are dead in Trespasses, may be born again, Quickned or Regenerated; there is moreover necessary, an effectual, insuperable work of the Holy Spirit, upon the whole Soul, for the producing in them a new spiritual Life; without which no other means will effect their Conversion unto God. ^c20-4
 
 
-## Chapter 21. Of Christian Liberty and Liberty of Consciencey
+## Chapter 21. Of Christian Liberty and Liberty of Conscience
 
 **1.** The Liberty which Christ hath purchased for Believers under the Gospel, consists in their freedom from the guilt of Sin, the condemning wrath of God, the Rigour and Curse of the Law; and in their being delivered from this present evil World, Bondage to Satan, and Dominion of Sin; from the Evil of Afflictions; the Fear, and Sting of Death, the Victory of the Grave, and Everlasting Damnation; as also in their free access to God; and their yielding Obedience unto him not out of a slavish fear, but a Child-like love, and willing mind. ^c21-1
 
@@ -331,7 +331,7 @@ source: "Second London Baptist Confession (1677, reissued 1689), public domain; 
 **3.** Civil Magistrates being set up by God, for the ends aforesaid; subjection in all lawful things commanded by them, ought to be yeilded by us, in the Lord; not only for wrath but for Conscience sake; and we ought to make supplications and prayers for Kings, and all that are in Authority, that under them we may live a quiet and peaceable life, in all godliness and honesty. ^c24-3
 
 
-## Chapter 25. Of the Civil Magistrate
+## Chapter 25. Of Marriage
 
 **1.** Marriage is to be between one Man and one Woman; neither is it lawful for any man to have more then one Wife, nor for any Woman to have more then one Husband at the same time. ^c25-1
 
@@ -439,4 +439,4 @@ source: "Second London Baptist Confession (1677, reissued 1689), public domain; 
 
 ## Related
 
-[[Reformed Baptists]] · [[Westminster Confession of Faith]]
+[[Reformed Baptists]] · [[Westminster Confession of Faith]] · [[Savoy Declaration]] · [[Baptist Catechism]]

@@ -6,6 +6,7 @@ aliases:
 tags:
   - history/creed
   - history/era/early-church
+description: "The Council of Chalcedon's definition of the two natures of Christ (451)."
 year: 451
 place: "Chalcedon, Bithynia"
 original_language: Greek
@@ -18,4 +19,4 @@ Therefore, following the holy fathers, we all with one accord teach men to ackno
 
 ## Related
 
-[[Incarnation]] · [[Nicene Creed]]
+[[Council of Chalcedon]] · [[Incarnation]] · [[Nestorianism]] · [[Eutychianism]]

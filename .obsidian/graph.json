@@ -90,6 +90,34 @@
         "a": 1,
         "rgb": 16755601
       }
+    },
+    {
+      "query": "tag:#history/council",
+      "color": {
+        "a": 1,
+        "rgb": 11566335
+      }
+    },
+    {
+      "query": "tag:#history/catechism",
+      "color": {
+        "a": 1,
+        "rgb": 16752327
+      }
+    },
+    {
+      "query": "tag:#bible/index",
+      "color": {
+        "a": 1,
+        "rgb": 12303291
+      }
+    },
+    {
+      "query": "tag:#history/index",
+      "color": {
+        "a": 1,
+        "rgb": 10066329
+      }
     }
   ]
 }
