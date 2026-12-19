@@ -5,7 +5,8 @@ import { ContentDetails } from "../../plugins/emitters/contentIndex"
 // Bible App changes to Quartz v4.5.2's explorer (copied over the original by the deploy workflow):
 // - a folder's children are only built when the folder is open (the vault has ~23,000 pages);
 // - clicking a folder whose page has the folder's name (John/John, Bible/Bible) opens that page;
-// - that page is listed first in its folder, and books are in Bible order.
+// - that page is listed first in its folder, and books are in Bible order;
+// - opening a page scrolls the explorer to it without scrolling the window.
 type MaybeHTMLElement = HTMLElement | undefined
 
 const BOOK_ORDER = new Map<string, number>(
@@ -267,9 +268,12 @@ async function setupExplorer(currentSlug: FullSlug) {
       explorerUl.scrollTop = parseInt(scrollTop)
     } else {
       // try to scroll to the active element if it exists
+      // Scroll only the explorer to the current page (scrollIntoView also scrolled the window)
       const activeElement = explorerUl.querySelector(".active")
       if (activeElement) {
-        activeElement.scrollIntoView({ behavior: "smooth" })
+        const offset =
+          activeElement.getBoundingClientRect().top - explorerUl.getBoundingClientRect().top
+        explorerUl.scrollTop += offset - explorerUl.clientHeight / 3
       }
     }
 

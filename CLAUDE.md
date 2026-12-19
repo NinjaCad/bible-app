@@ -117,7 +117,8 @@ Quartz v4.5.2, built by `.github/workflows/deploy.yml` on every push to `main` a
 `site/quartz/` holds Bible App versions of Quartz files, copied over the Quartz checkout before the build (written for v4.5.2: check them when upgrading Quartz):
 - `components/scripts/explorer.inline.ts`: builds a folder's entries only when it is opened; a folder with a page of its own name (`John/John.md`, `Bible/Bible.md`) opens that page when clicked; that page is listed first; books are in Bible order.
 - `components/scripts/search.inline.ts`: builds the search index the first time search is opened, not on every page load.
-- `styles/custom.scss`: lets the mouse wheel scroll the explorer over nested folders.
+- `styles/custom.scss`: the tinted liquid-glass look (a fixed coloured backdrop, frosted panels in light and dark mode, a sticky glass top bar and full-screen menu on phones); also lets the mouse wheel scroll the explorer over nested folders. The frost sits on each panel's `::before`, because `backdrop-filter` on the sidebar itself would trap the search box and phone menu, which are fixed-position children of it.
+- `components/Footer.tsx`: the footer, "© 2026 Caedmon Julian. All rights reserved." and the Sources and licences and GitHub links. The notice covers the site's own work; the Bible texts and sources keep their own public-domain or CC BY status, so the Sources and licences link must stay.
 
 The site has no graph view, backlinks, or date and reading-time line (removed in `site/quartz.layout.ts`): with about 26,000 pages they were too crowded or too slow.
 

@@ -1,8 +1,257 @@
 @use "./base.scss";
+@use "./variables.scss" as *;
 
-// Bible App: let the mouse wheel scroll the explorer from anywhere over it. Quartz gives every
-// nested folder list `overscroll-behavior: contain`, and those lists are overflow-hidden boxes,
+// Bible App styles. Copied over Quartz v4.5.2's custom.scss by the deploy workflow.
+
+// ---------------------------------------------------------------- tinted liquid glass
+//
+// A fixed, softly coloured backdrop, with the panels (sidebar, page, contents, search,
+// previews) as frosted glass over it. The frost sits on each panel's ::before, never on
+// the panel itself: `backdrop-filter` on an element traps its `position: fixed` children,
+// and the search box and the mobile explorer are fixed children of the left sidebar.
+
+:root {
+  --glass-tint: rgba(255, 255, 255, 0.52);
+  --glass-tint-strong: rgba(255, 255, 255, 0.82);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-sheen: rgba(255, 255, 255, 0.55);
+  --glass-shadow: 0 10px 40px rgba(60, 30, 120, 0.12), 0 2px 8px rgba(60, 30, 120, 0.06);
+  --glass-blur: blur(22px) saturate(180%);
+  --backdrop-base: #f3effa;
+  --backdrop:
+    radial-gradient(60vmax 50vmax at 8% -5%, rgba(150, 110, 255, 0.42), transparent 60%),
+    radial-gradient(50vmax 45vmax at 100% 10%, rgba(255, 196, 120, 0.4), transparent 60%),
+    radial-gradient(55vmax 50vmax at 70% 105%, rgba(90, 200, 225, 0.32), transparent 60%),
+    radial-gradient(40vmax 40vmax at 0% 90%, rgba(255, 130, 190, 0.22), transparent 60%);
+}
+
+:root[saved-theme="dark"] {
+  --glass-tint: rgba(30, 22, 60, 0.5);
+  --glass-tint-strong: rgba(24, 18, 48, 0.88);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --glass-sheen: rgba(255, 255, 255, 0.09);
+  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --backdrop-base: #0a0817;
+  --backdrop:
+    radial-gradient(60vmax 50vmax at 8% -5%, rgba(124, 77, 255, 0.4), transparent 60%),
+    radial-gradient(50vmax 45vmax at 100% 10%, rgba(224, 86, 253, 0.2), transparent 60%),
+    radial-gradient(55vmax 50vmax at 70% 105%, rgba(77, 208, 225, 0.18), transparent 60%),
+    radial-gradient(40vmax 40vmax at 0% 90%, rgba(255, 209, 102, 0.12), transparent 60%);
+}
+
+html {
+  background: var(--backdrop-base);
+}
+
+body {
+  background: transparent;
+  min-height: 100vh;
+}
+
+// the backdrop, fixed so the colours stay put while the page scrolls
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--backdrop), var(--backdrop-base);
+  pointer-events: none;
+}
+
+@mixin glass($tint: var(--glass-tint), $radius: 22px) {
+  isolation: isolate;
+  border-radius: $radius;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      linear-gradient(140deg, var(--glass-sheen), transparent 38%),
+      $tint;
+    border: 1px solid var(--glass-edge);
+    box-shadow:
+      var(--glass-shadow),
+      inset 0 1px 0 var(--glass-sheen);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    pointer-events: none;
+  }
+}
+
+.page > #quartz-body {
+  // the page itself
+  & .center {
+    position: relative;
+    @include glass;
+    box-sizing: border-box;
+    padding: 0 2.5rem 2rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+
+    & > .page-header {
+      margin-top: 2rem;
+    }
+  }
+
+  & footer {
+    margin-top: 0.5rem;
+  }
+
+  @media all and ($desktop) {
+    & .sidebar {
+      top: 1rem;
+      height: calc(100vh - 2rem);
+      margin: 1rem 0;
+      padding: 2rem 1.5rem 1.5rem;
+    }
+
+    & .sidebar.left {
+      @include glass;
+    }
+
+    // the table of contents is the right sidebar's only panel
+    & .sidebar.right > .toc {
+      position: relative;
+      @include glass($radius: 18px);
+      padding: 1rem 1.2rem;
+    }
+  }
+
+  @media all and ($tablet) {
+    & .sidebar.left {
+      top: 1rem;
+      height: calc(100vh - 2rem);
+      margin: 1rem 0;
+      padding: 2rem 1.5rem 1.5rem;
+      @include glass;
+    }
+  }
+
+  @media all and ($mobile) {
+    padding: 0 0.6rem;
+
+    // the sticky top bar: title, search, dark mode, menu
+    & .sidebar.left,
+    & .sidebar.left:has(.explorer) {
+      background-color: transparent;
+      top: 0.5rem;
+      margin: 0.5rem 0;
+      padding: 0.6rem 0.9rem;
+      @include glass($radius: 18px);
+      z-index: 10;
+    }
+
+    & .center {
+      padding: 0 1.1rem 1.5rem;
+      border-radius: 18px;
+      margin-top: 0.5rem;
+
+      & > .page-header {
+        margin-top: 1rem;
+      }
+    }
+
+    // the explorer menu: a nearly solid sheet over the whole screen
+    & .explorer .explorer-content {
+      position: fixed;
+      inset: 0;
+      background-color: color-mix(in srgb, var(--light) 90%, transparent);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      padding: 4rem 1.2rem 2rem;
+    }
+  }
+}
+
+// search box
+.search > .search-container > .search-space {
+  & > input {
+    background: var(--glass-tint-strong);
+    border: 1px solid var(--glass-edge);
+    border-radius: 14px;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
+  }
+
+  & > .search-layout {
+    background: var(--glass-tint-strong);
+    border: 1px solid var(--glass-edge);
+    border-radius: 14px;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
+  }
+}
+
+.search > .search-button {
+  background: var(--glass-tint);
+  border: 1px solid var(--glass-edge);
+  border-radius: 12px;
+}
+
+// link previews
+.popover > .popover-inner {
+  background: var(--glass-tint-strong);
+  border: 1px solid var(--glass-edge);
+  border-radius: 16px;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+// callouts and tag pills pick up the glass edge
+.callout {
+  border-radius: 14px;
+  border-color: var(--glass-edge);
+}
+
+a.internal.tag-link {
+  border: 1px solid var(--glass-edge);
+}
+
+// people who ask for less transparency get solid panels
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-tint: var(--light);
+  }
+  .page > #quartz-body .center::before,
+  .page > #quartz-body .sidebar::before,
+  .page > #quartz-body .toc::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+// ---------------------------------------------------------------- explorer scrolling
+// Let the mouse wheel scroll the explorer from anywhere over it. Quartz gives every nested
+// folder list `overscroll-behavior: contain`, and those lists are overflow-hidden boxes,
 // so a wheel over a folder's files stopped there instead of scrolling the explorer.
 .explorer .explorer-content ul ul {
   overscroll-behavior: auto;
+}
+
+// ---------------------------------------------------------------- footer
+footer.site-footer {
+  opacity: 0.8;
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+
+  & p {
+    margin: 0.5rem 0;
+  }
+
+  & ul {
+    margin-top: 0;
+  }
+}
+
+// the highlighted search result: tinted, not flat grey
+.search .search-layout .result-card:hover,
+.search .search-layout .result-card:focus,
+.search .search-layout .result-card.focus {
+  background: color-mix(in srgb, var(--secondary) 14%, transparent);
 }
