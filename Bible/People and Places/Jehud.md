@@ -1,0 +1,22 @@
+---
+tags:
+  - bible/place
+type: place
+strongs:
+  - H3055
+first_mention: "Joshua 19:45"
+source: "STEPBible TIPNR, Translators Individualised Proper Names (Tyndale House / STEPBible.org, CC BY 4.0)"
+---
+
+Jehud, a town allotted to the tribe of Dan (<ref="Joshua 19:45">Joshua 19:45</ref>).
+
+## Identification (STEPBible)
+
+A location only mentioned at [[Joshua 19 (KJV)#^v45|Joshua 19:45]]
+only referred to as **Jehud** (יְהֻד).
+
+## Key verses
+
+[[Joshua 19 (KJV)#^v45|Josh 19:45]]
+
+Mentioned in 1 verse.

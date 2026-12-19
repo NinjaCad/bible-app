@@ -1,4 +1,4 @@
-# Bible app vault
+# Bible App vault
 
 An Obsidian vault of public-domain Bible and church-history notes, also published as a Quartz site on GitHub Pages. This file describes the layout, naming, properties and link formats. Keep it current when they change.
 
@@ -35,7 +35,7 @@ site/                                        Quartz config, layout and landing p
 - Book names are the KJV names: `Psalms`, `Song of Solomon`, `1 Samuel`, `Revelation`. Psalm notes get an alias in the singular (`Psalm 23`).
 - One original-language note per chapter, named by the chapter's main language. A chapter mixing Hebrew and Aramaic (e.g. Daniel 2) lists both in `language` and both language tags.
 - Strong's numbers carry no leading zeros or disambiguation letters: `H835`, not `H0835G`. Prefix and suffix tags (H9000+) get no lexicon note.
-- People and places use STEPBible TIPNR's name. When several share a name, the most-mentioned one keeps the plain name if it has at least three times as many mentions as the next; others get the role TIPNR gives (`Isaiah (prophet)`, `Joseph (Mary's husband)`) or, failing that, their first mention (`John (Matthew 16.17)`). A name that equals a book name always gets a suffix. Fixed overrides: `Jesus Christ`, `John the Baptist`. File names never contain `: / \ | # ^ [ ]`.
+- People and places use STEPBible TIPNR's name. When several share a name, the most-mentioned one keeps the plain name if it has at least three times as many mentions as the next; others get the role TIPNR gives (`Isaiah (prophet)`, `Joseph (Mary's husband)`) or, failing that, their first mention (`John (Matthew 16.17)`); two first mentioned in the same verse keep TIPNR's letter (`Azariah (2 Chronicles 29.12a)`). A name that equals a book name always gets a suffix. Fixed overrides: `Jesus Christ`, `John the Baptist`. File names never contain `: / \ | # ^ [ ]`.
 
 ## Tags
 
@@ -91,6 +91,7 @@ Also: testament `bible/ot`, `bible/nt`; genre `bible/genre/law|history|poetry|pr
 scripts/fetch_sources.sh                         # downloads sources into .cache/sources/ (gitignored)
 apt-get install -y diatheke                      # SWORD reader, for the Scofield module
 python3 scripts/build_vault.py "Psalms 1" "John 1"   # or --book John, or --all
+python3 scripts/slim_site.py public             # after a Quartz build: shared CSS and scripts
 python3 scripts/build_history.py                 # creeds and confessions from Creeds.json
 ```
 
@@ -111,7 +112,7 @@ Generated notes are overwritten on each run: change the generator, not the notes
 
 ## Website
 
-Quartz v4.5.2, built by `.github/workflows/deploy.yml` on every push to `main` and published to GitHub Pages. The workflow copies `Bible/`, `History/`, `site/index.md` and the `site/` config into a fresh Quartz checkout, so nothing else is published. To preview locally: clone Quartz into `.quartz/` (gitignored), copy the same files, and run `npx quartz build --serve`.
+Quartz v4.5.2, built by `.github/workflows/deploy.yml` on every push to `main` and published to GitHub Pages. The workflow copies `Bible/`, `History/`, `site/index.md` and the `site/` config into a fresh Quartz checkout, so nothing else is published. To preview locally: clone Quartz into `.quartz/` (gitignored), copy the same files, and run `npx quartz build --serve`. After the build, `scripts/slim_site.py public` moves the CSS and scripts Quartz inlines into every page into shared files (about 300 MB saved) and the workflow fails if the site passes 1000 MB. The explorer lists books in Bible order (`sortFn` in `site/quartz.layout.ts`). The site has no graph view and no date or reading-time line (removed in `site/quartz.layout.ts`): with about 26,000 pages a graph is too crowded to read.
 
 ## Obsidian
 

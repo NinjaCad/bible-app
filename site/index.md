@@ -1,5 +1,5 @@
 ---
-title: Bible app
+title: Bible App
 ---
 
 The King James Bible with Strong's numbers, the Hebrew, Aramaic and Greek texts, the Scofield (1917) and Geneva (1599) study notes, a lexicon, the people and places of Scripture, and the creeds and confessions of the church.

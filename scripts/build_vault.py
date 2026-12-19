@@ -304,10 +304,13 @@ class Entity:
         for sig, _, _, _, rs in self.subs:
             if sig in REF_SIGS:
                 for r in rs:
-                    r = re.sub(r"[a-z]$", "", r)
-                    if r not in seen:
-                        seen.add(r)
-                        out.append(r)
+                    # "Num.13.8,16" or "Gen.1.2a": expand lists, drop letters
+                    m = re.match(r"^(\w+\.\d+\.)(.+)$", r)
+                    parts = [m.group(1) + v for v in re.findall(r"\d+", m.group(2).split("-")[0] if "," not in m.group(2) else m.group(2))] if m else [r]
+                    for r in parts:
+                        if r not in seen:
+                            seen.add(r)
+                            out.append(r)
         return out
 
     def also_called(self):
@@ -377,7 +380,7 @@ def tipnr():
             f = line.split("\t")
             uid, _, ustrong = f[0].partition("=")
             cur = Entity(uid.strip(), ustrong.strip(), cat, f[1:])
-            if "OTHER" not in cat:
+            if "OTHER" not in cat and cur.uid.split("@")[0].strip("*"):
                 ents[cur.uid] = cur
     # names
     book_names = {b.name for b in BOOKS}
@@ -409,6 +412,16 @@ def tipnr():
             first = re.match(r"^[^@]+@([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)", e.uid)
             b = BY_STEP.get(first.group(1)) if first else None
             e.name = f"{base} ({b.name} {first.group(2)}.{first.group(3)})" if b else f"{base} ({e.uid.split('@')[1]})"
+    # two people first mentioned in the same verse: keep TIPNR's letter (29.12a, 29.12b)
+    by_name = defaultdict(list)
+    for e in ents.values():
+        by_name[e.name].append(e)
+    for n, es in by_name.items():
+        if len(es) > 1:
+            for e in es:
+                letter = re.search(r"\.\d+([a-z])$", e.uid)
+                if letter and n.endswith(")"):
+                    e.name = n[:-1] + letter.group(1) + ")"
     for e in ents.values():
         e.name = re.sub(r'[\\/:*?"<>|#^\[\]]', "", re.sub(r":[^)]*", "", e.name)).strip()
     _TIPNR = ents

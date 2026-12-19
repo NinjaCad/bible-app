@@ -54,6 +54,13 @@ jobs:
         working-directory: .quartz
         run: npx quartz build --output ../public
 
+      - name: Shrink pages (shared CSS and scripts) and check the size
+        run: |
+          python3 scripts/slim_site.py public
+          size=$(du -sm public | cut -f1)
+          echo "Site size: ${size} MB (GitHub Pages limit: 1024 MB)"
+          if [ "$size" -gt 1000 ]; then echo "::error::Site is ${size} MB, over the GitHub Pages limit"; exit 1; fi
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

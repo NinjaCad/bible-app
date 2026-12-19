@@ -1,13 +1,13 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 
-// Quartz configuration for the public Bible app site.
+// Quartz configuration for the public Bible App site.
 // The GitHub Action copies this file over Quartz's own quartz.config.ts (see .github/workflows/deploy.yml).
 // Only Bible/ and History/ are copied into content/, so nothing else in the vault can be published.
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Bible app",
-    pageTitleSuffix: " · Bible app",
+    pageTitle: "Bible App",
+    pageTitleSuffix: " · Bible App",
     enableSPA: true,
     enablePopovers: true,
     analytics: null,

@@ -1,0 +1,31 @@
+---
+tags:
+  - bible/person
+type: person
+gender: male
+strongs:
+  - H326
+first_mention: "1 Chronicles 4:6"
+source: "STEPBible TIPNR, Translators Individualised Proper Names (Tyndale House / STEPBible.org, CC BY 4.0)"
+---
+
+Haahashtari was a descendant of Judah through Hezron, as listed in the genealogy in 1 Chronicles.
+
+## Identification (STEPBible)
+
+A man from the tribe of Judah living at the time of Divided Monarchy, only mentioned at [[1 Chronicles 4 (KJV)#^v6|1 Chronicles 4:6]]
+only referred to as **Haahashtari** (אֲחַשְׁתָּרִי);
+son of **Ashhur** and **Naarah**;
+a brother of **Ahuzzam**, **Hepher** and **Temeni**;
+half-brother of: **Zereth**, **Izhar**, **Ethnan** and **Koz**.
+
+## Family
+
+- **Parents:** [[Ashhur]], [[Naarah]]
+- **Siblings:** [[Ahuzzam]], [[Hepher (1 Chronicles 4.6)]], [[Temeni]], [[Zereth]], [[Izhar (1 Chronicles 4.7)]], [[Ethnan]], [[Koz]]
+
+## Key verses
+
+[[1 Chronicles 4 (KJV)#^v6|1 Chr 4:6]]
+
+Mentioned in 1 verse.

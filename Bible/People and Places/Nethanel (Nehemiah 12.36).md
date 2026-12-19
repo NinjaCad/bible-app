@@ -1,0 +1,34 @@
+---
+aliases:
+  - Nethaneel
+tags:
+  - bible/person
+type: person
+gender: male
+strongs:
+  - H5417
+also_called:
+  - Nethaneel
+first_mention: "Nehemiah 12:36"
+source: "STEPBible TIPNR, Translators Individualised Proper Names (Tyndale House / STEPBible.org, CC BY 4.0)"
+---
+
+Nethanel was a musician who participated in the dedication of Jerusalem's wall.
+
+## Identification (STEPBible)
+
+A musician living at the time of Exile and Return, only mentioned at [[Nehemiah 12 (KJV)#^v36|Nehemiah 12:36]]
+only referred to as **Nethanel** (נְתַנְאֵל);
+son of **Jonathan**;
+a brother of **Zechariah**, **Shemaiah**, **Azarel**, **Milalai**, **Gilalai**, **Maai**, **Judah** and **Hanani**.
+
+## Family
+
+- **Parents:** [[Jonathan (Nehemiah 12.35)]]
+- **Siblings:** [[Zechariah (Nehemiah 12.35)]], [[Shemaiah (Nehemiah 12.36)]], [[Azarel (Nehemiah 12.36)]], [[Milalai]], [[Gilalai]], [[Maai]], [[Judah (Nehemiah 12.36)]], [[Hanani (Nehemiah 12.36)]]
+
+## Key verses
+
+[[Nehemiah 12 (KJV)#^v36|Neh 12:36]]
+
+Mentioned in 1 verse.
