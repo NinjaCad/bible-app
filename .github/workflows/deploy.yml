@@ -1,0 +1,69 @@
+name: Publish site
+
+# Builds the Quartz site from Bible/ and History/ only, and publishes it to GitHub Pages.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  QUARTZ_VERSION: v4.5.2
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the vault
+        uses: actions/checkout@v4
+
+      - name: Check out Quartz
+        uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: ${{ env.QUARTZ_VERSION }}
+          path: .quartz
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .quartz/package-lock.json
+
+      - name: Install Quartz
+        working-directory: .quartz
+        run: npm ci
+
+      - name: Copy the allowed folders and site config
+        run: |
+          # Allowed list: only these vault folders are published.
+          rm -rf .quartz/content && mkdir -p .quartz/content
+          cp -r Bible History .quartz/content/
+          cp site/index.md .quartz/content/index.md
+          cp site/quartz.config.ts site/quartz.layout.ts .quartz/
+
+      - name: Build
+        working-directory: .quartz
+        run: npx quartz build --output ../public
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,95 @@
+{
+  "colorGroups": [
+    {
+      "query": "tag:#bible/book",
+      "color": {
+        "a": 1,
+        "rgb": 16765286
+      }
+    },
+    {
+      "query": "tag:#bible/chapter",
+      "color": {
+        "a": 1,
+        "rgb": 10536191
+      }
+    },
+    {
+      "query": "tag:#bible/original",
+      "color": {
+        "a": 1,
+        "rgb": 11766015
+      }
+    },
+    {
+      "query": "tag:#bible/lexicon",
+      "color": {
+        "a": 1,
+        "rgb": 5099745
+      }
+    },
+    {
+      "query": "tag:#bible/person",
+      "color": {
+        "a": 1,
+        "rgb": 16743094
+      }
+    },
+    {
+      "query": "tag:#bible/place",
+      "color": {
+        "a": 1,
+        "rgb": 8191922
+      }
+    },
+    {
+      "query": "tag:#bible/studynote",
+      "color": {
+        "a": 1,
+        "rgb": 16752451
+      }
+    },
+    {
+      "query": "tag:#history/creed",
+      "color": {
+        "a": 1,
+        "rgb": 16735324
+      }
+    },
+    {
+      "query": "tag:#history/confession",
+      "color": {
+        "a": 1,
+        "rgb": 14702333
+      }
+    },
+    {
+      "query": "tag:#history/denomination",
+      "color": {
+        "a": 1,
+        "rgb": 7649791
+      }
+    },
+    {
+      "query": "tag:#history/doctrine",
+      "color": {
+        "a": 1,
+        "rgb": 13041408
+      }
+    },
+    {
+      "query": "tag:#history/heresy",
+      "color": {
+        "a": 1,
+        "rgb": 16727296
+      }
+    },
+    {
+      "query": "tag:#history/person",
+      "color": {
+        "a": 1,
+        "rgb": 16755601
+      }
+    }
+  ]
+}

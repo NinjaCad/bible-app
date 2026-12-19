@@ -1,0 +1,11 @@
+# Downloaded source data (re-created by scripts/fetch_sources.sh). STEPBible asks that copies of
+# its data files are not reposted, so raw sources are never committed.
+.cache/
+# Local Quartz build
+.quartz/
+node_modules/
+# Obsidian per-device state
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+__pycache__/
