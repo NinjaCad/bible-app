@@ -49,6 +49,8 @@ jobs:
           cp -r Bible History .quartz/content/
           cp site/index.md .quartz/content/index.md
           cp site/quartz.config.ts site/quartz.layout.ts .quartz/
+          # Bible App changes to Quartz's explorer, search and styles (see the files' comments)
+          cp -r site/quartz/. .quartz/quartz/
 
       - name: Build
         working-directory: .quartz

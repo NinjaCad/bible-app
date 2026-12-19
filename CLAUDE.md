@@ -112,7 +112,14 @@ Generated notes are overwritten on each run: change the generator, not the notes
 
 ## Website
 
-Quartz v4.5.2, built by `.github/workflows/deploy.yml` on every push to `main` and published to GitHub Pages. The workflow copies `Bible/`, `History/`, `site/index.md` and the `site/` config into a fresh Quartz checkout, so nothing else is published. To preview locally: clone Quartz into `.quartz/` (gitignored), copy the same files, and run `npx quartz build --serve`. After the build, `scripts/slim_site.py public` moves the CSS and scripts Quartz inlines into every page into shared files (about 300 MB saved) and the workflow fails if the site passes 1000 MB. The explorer lists books in Bible order (`sortFn` in `site/quartz.layout.ts`). The site has no graph view and no date or reading-time line (removed in `site/quartz.layout.ts`): with about 26,000 pages a graph is too crowded to read.
+Quartz v4.5.2, built by `.github/workflows/deploy.yml` on every push to `main` and published to GitHub Pages. The workflow copies `Bible/`, `History/`, `site/index.md` and the `site/` config into a fresh Quartz checkout, so nothing else is published. To preview locally: clone Quartz into `.quartz/` (gitignored), copy the same files, and run `npx quartz build --serve`. After the build, `scripts/slim_site.py public` moves the CSS and scripts Quartz inlines into every page into shared files (about 300 MB saved) and cuts the search index `static/contentIndex.json` from 64 MB to about 10 MB: KJV chapters keep their verse text, History its full text, lexicon entries their first line, people and places their first 300 characters; original-language and study-note pages are found by title only. The workflow fails if the site passes 1000 MB.
+
+`site/quartz/` holds Bible App versions of Quartz files, copied over the Quartz checkout before the build (written for v4.5.2: check them when upgrading Quartz):
+- `components/scripts/explorer.inline.ts`: builds a folder's entries only when it is opened; a folder with a page of its own name (`John/John.md`, `Bible/Bible.md`) opens that page when clicked; that page is listed first; books are in Bible order.
+- `components/scripts/search.inline.ts`: builds the search index the first time search is opened, not on every page load.
+- `styles/custom.scss`: lets the mouse wheel scroll the explorer over nested folders.
+
+The site has no graph view, backlinks, or date and reading-time line (removed in `site/quartz.layout.ts`): with about 26,000 pages they were too crowded or too slow.
 
 ## Obsidian
 

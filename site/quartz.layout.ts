@@ -37,22 +37,11 @@ export const defaultContentPageLayout: PageLayout = {
         { Component: Component.ReaderMode() },
       ],
     }),
-    Component.Explorer({
-      // Books in Bible order; everything else as Quartz sorts it (folders first, numbers in order).
-      // Quartz runs this in the browser, so the list has to sit inside the function.
-      sortFn: (a, b) => {
-        const order = ["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles", "Ezra", "Nehemiah", "Esther", "Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Solomon", "Isaiah", "Jeremiah", "Lamentations", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos", "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah", "Malachi", "Matthew", "Mark", "Luke", "John", "Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John", "3 John", "Jude", "Revelation"]
-        const ia = order.indexOf(a.displayName)
-        const ib = order.indexOf(b.displayName)
-        if (a.isFolder && b.isFolder && ia >= 0 && ib >= 0) return ia - ib
-        if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
-        return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: "base" })
-      },
-    }),
+    // Sorting and folder links are in site/quartz/components/scripts/explorer.inline.ts
+    Component.Explorer(),
   ],
   right: [
     Component.DesktopOnly(Component.TableOfContents()),
-    Component.Backlinks(),
   ],
 }
 
@@ -71,18 +60,8 @@ export const defaultListPageLayout: PageLayout = {
         { Component: Component.Darkmode() },
       ],
     }),
-    Component.Explorer({
-      // Books in Bible order; everything else as Quartz sorts it (folders first, numbers in order).
-      // Quartz runs this in the browser, so the list has to sit inside the function.
-      sortFn: (a, b) => {
-        const order = ["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles", "Ezra", "Nehemiah", "Esther", "Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Solomon", "Isaiah", "Jeremiah", "Lamentations", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos", "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah", "Malachi", "Matthew", "Mark", "Luke", "John", "Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John", "3 John", "Jude", "Revelation"]
-        const ia = order.indexOf(a.displayName)
-        const ib = order.indexOf(b.displayName)
-        if (a.isFolder && b.isFolder && ia >= 0 && ib >= 0) return ia - ib
-        if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
-        return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: "base" })
-      },
-    }),
+    // Sorting and folder links are in site/quartz/components/scripts/explorer.inline.ts
+    Component.Explorer(),
   ],
   right: [],
 }

@@ -1,0 +1,8 @@
+@use "./base.scss";
+
+// Bible App: let the mouse wheel scroll the explorer from anywhere over it. Quartz gives every
+// nested folder list `overscroll-behavior: contain`, and those lists are overflow-hidden boxes,
+// so a wheel over a folder's files stopped there instead of scrolling the explorer.
+.explorer .explorer-content ul ul {
+  overscroll-behavior: auto;
+}
